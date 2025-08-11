@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meuleumue 002 — KPPN Langsa</title>
+    <meta name="description" content="Portal lembur KPPN Langsa: Pengajuan & Monitoring Lembur." />
+    <meta property="og:title" content="Meuleumue 002 — KPPN Langsa" />
+    <meta property="og:description" content="Portal lembur KPPN Langsa: Pengajuan & Monitoring Lembur." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0b142d" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: { inter: ["Inter", "ui-sans-serif", "system-ui", "-apple-system"] },
+            colors: {
+              navy: { 50:'#e8ecf6',100:'#cdd5eb',200:'#a2b0d6',300:'#778cbe',400:'#4f699f',500:'#2f477b',600:'#1f355f',700:'#16294d',800:'#0f1f3c',900:'#0b142d'},
+              gold: { 50:'#fff8e6',100:'#ffefc2',200:'#ffe38f',300:'#ffd45b',400:'#f6c445',500:'#d4af37',600:'#b8962e',700:'#9b7d26',800:'#7e651e',900:'#654f19'},
+              yellow: { 500: '#ffc107' }
+            },
+            boxShadow: { soft: '0 10px 30px rgba(2,6,23,.16)' }
+          }
+        }
+      }
+    </script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      .card{transition:transform .22s ease, box-shadow .22s ease}
+      .card:hover{transform:translateY(-4px); box-shadow:0 16px 44px rgba(2,6,23,.2)}
+      .glass{backdrop-filter:saturate(140%) blur(8px)}
+    </style>
+
+    <script>
+      // ====== LINKS (ganti URL sesuai kebutuhan) ======
+      const LINKS = {
+        pengajuanLembur: 'https://forms.office.com/r/kpX5ZNJBcY',
+        monKepeg: 'https://kemenkeu-my.sharepoint.com/:x:/g/personal/rizki_pratama_kemenkeu_go_id/Ed-bR0vI_GNLkDxMw1Fk_C4B-2638MztiU0G9bITR8OgkQ?e=Q54Hrc',
+        monSubbag: 'https://kemenkeu-my.sharepoint.com/:x:/g/personal/rizki_pratama_kemenkeu_go_id/ESep7XMr2IdIvy8FTKWukzgBjWDn-Gu_jjrQs81CCyBRrQ?e=pb9xh8',
+        monPD: 'https://kemenkeu-my.sharepoint.com/:x:/g/personal/rizki_pratama_kemenkeu_go_id/Eb8VpHRq2CdJs1_UemW6sFgB8fv-c9L8MCMKnuYlwLMUfw?e=TlV6dW',
+        monBank: 'https://kemenkeu-my.sharepoint.com/:x:/g/personal/rizki_pratama_kemenkeu_go_id/EZlTm-v4qwhDmezYE3ZOS3sBU6uUkER1yZFhhLUQElCdRA?e=VWUFyu',
+        monVera: 'https://kemenkeu-my.sharepoint.com/:x:/g/personal/rizki_pratama_kemenkeu_go_id/EWbxNiPHpwNAlgQn_Py_2tQB8HTbry9N9lc0EpkLr8buvA?e=PNpQp3',
+        monMSKI: 'https://kemenkeu-my.sharepoint.com/:x:/g/personal/rizki_pratama_kemenkeu_go_id/EdiIzXns1e1EqxSSCC8jtvcB5dUuPtK8YTmfWwphRCy6Cw?e=7VjYmc'
+      }
+
+      // THEME
+      const savedTheme = localStorage.getItem('theme')
+      if (savedTheme === 'dark' || (!savedTheme && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+      function toggleTheme(){ const isDark=document.documentElement.classList.toggle('dark'); localStorage.setItem('theme', isDark?'dark':'light'); feather.replace() }
+
+      // MINIRouter using hash
+      function route(){
+        const hash = location.hash || '#/'
+        document.querySelectorAll('[data-route]').forEach(el=> el.classList.add('hidden'))
+        if(hash.startsWith('#/monitoring')){
+          document.getElementById('page-monitoring').classList.remove('hidden')
+          document.getElementById('nav-monitor').classList.add('bg-gold-500','text-navy-900')
+          document.getElementById('nav-home').classList.remove('bg-gold-500','text-navy-900')
+        } else {
+          document.getElementById('page-home').classList.remove('hidden')
+          document.getElementById('nav-home').classList.add('bg-gold-500','text-navy-900')
+          document.getElementById('nav-monitor').classList.remove('bg-gold-500','text-navy-900')
+        }
+        feather.replace()
+      }
+      window.addEventListener('hashchange', route)
+      document.addEventListener('DOMContentLoaded', ()=>{route(); feather.replace()})
+
+      // Helpers open links
+      function go(url){ if(!url || url.startsWith('#URL_')){ alert('URL belum diisi.'); return } window.open(url,'_blank') }
+    </script>
+  </head>
+
+  <body class="font-inter bg-slate-50 text-slate-800 dark:bg-navy-900 dark:text-slate-100">
+    <!-- Background -->
+    <div aria-hidden class="fixed inset-0 -z-10 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700"></div>
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-navy-900/70 text-white glass">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex h-16 items-center justify-between">
+          <!-- Left: logo + title -->
+          <div class="flex items-center gap-3">
+            <img alt="Logo Kemenkeu" class="h-10 w-10 rounded-md ring-1 ring-white/30" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAAzCAYAAADCQcvdAAAZ3UlEQVR42tWa"/>
+            <div>
+              <div class="text-sm leading-4 text-white/70">Portal Lembur</div>
+              <div class="text-xl font-semibold tracking-wide">Meuleumue 002</div>
+            </div>
+          </div>
+          <!-- Right: nav -->
+          <nav class="flex items-center gap-2">
+            <a id="nav-home" href="#/" class="rounded-xl px-3 py-2 text-sm hover:bg-white/10">Beranda</a>
+            <button onclick="go(LINKS.pengajuanLembur)" class="rounded-xl bg-gold-500 px-3 py-2 text-sm font-medium text-navy-900 hover:bg-gold-400">Pengajuan Lembur</button>
+            <a id="nav-monitor" href="#/monitoring" class="rounded-xl px-3 py-2 text-sm hover:bg-white/10">Monitoring Lembur</a>
+            <button onclick="toggleTheme()" class="ml-1 rounded-xl border border-white/20 px-2.5 py-2 text-sm hover:bg-white/10"><i data-feather="moon"></i></button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="mx-auto max-w-6xl px-4">
+      <!-- ===== HOME ===== -->
+      <section id="page-home" data-route class="mt-8">
+        <!-- Hero -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-800 to-navy-700 text-white shadow-soft">
+          <div class="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-gold-500/10 blur-2xl"></div>
+          <div class="absolute -right-20 -bottom-20 h-80 w-80 rounded-full bg-yellow-500/10 blur-2xl"></div>
+          <div class="relative p-8 sm:p-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8">
+            <div>
+              <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Selamat datang di Meuleumue 002</h1>
+              <p class="mt-2 max-w-xl text-white/80">Portal ringkas untuk <strong>pengajuan lembur</strong> dan <strong>monitoring real-time</strong> per kepegawaian & seksi. Desain rapi, cepat, dan mobile-friendly.</p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <button onclick="go(LINKS.pengajuanLembur)" class="rounded-2xl bg-gold-500 px-5 py-3 text-sm font-semibold text-navy-900 hover:bg-gold-400">Ajukan Lembur</button>
+                <a href="#/monitoring" class="rounded-2xl border border-white/20 px-5 py-3 text-sm hover:bg-white/10">Lihat Monitoring</a>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <img alt="Logo KPPN Langsa" class="h-14 w-auto rounded-md ring-1 ring-white/20 bg-white p-2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAAeCAYAAADnydqVAAAUDElEQVR42u1a"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Cards -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <article class="card rounded-2xl border border-white/10 bg-white/5 p-5 text-white">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gold-500/20 text-gold-300"><i data-feather="clock"></i></span>
+                <div>
+                  <h3 class="font-semibold">Pengajuan Lembur</h3>
+                  <p class="text-sm text-white/70">Form Microsoft yang sederhana dan cepat.</p>
+                </div>
+              </div>
+              <button onclick="go(LINKS.pengajuanLembur)" class="rounded-xl bg-gold-500 px-3 py-2 text-sm font-medium text-navy-900 hover:bg-gold-400">Buka</button>
+            </div>
+          </article>
+          <article class="card rounded-2xl border border-white/10 bg-white/5 p-5 text-white">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-yellow-500/20 text-yellow-300"><i data-feather="bar-chart-2"></i></span>
+                <div>
+                  <h3 class="font-semibold">Monitoring Lembur</h3>
+                  <p class="text-sm text-white/70">Pantau per kepegawaian & seksi.</p>
+                </div>
+              </div>
+              <a href="#/monitoring" class="rounded-xl border border-white/20 px-3 py-2 text-sm hover:bg-white/10">Lihat</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== MONITORING ===== -->
+      <section id="page-monitoring" data-route class="mt-8 hidden">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6 text-white shadow-soft">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-2xl font-semibold">Monitoring Lembur</h2>
+              <p class="text-white/70 text-sm">Pilih salah satu tampilan monitoring di bawah ini.</p>
+            </div>
+            <a href="#/" class="rounded-xl border border-white/20 px-3 py-2 text-sm hover:bg-white/10">← Kembali</a>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Monitoring Kepegawaian -->
+            <article class="card rounded-2xl border border-white/10 bg-navy-800 p-5">
+              <div class="flex h-full flex-col justify-between gap-4">
+                <div class="flex items-start gap-3">
+                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gold-500/20 text-gold-300"><i data-feather='users'></i></span>
+                  <div>
+                    <h3 class="font-semibold text-white">Monitoring Kepegawaian</h3>
+                    <p class="text-sm text-white/70">Rekap lembur per pegawai.</p>
+                  </div>
+                </div>
+                <button onclick="go(LINKS.monKepeg)" class="self-end rounded-xl bg-gold-500 px-3 py-2 text-sm font-medium text-navy-900 hover:bg-gold-400">Buka</button>
+              </div>
+            </article>
+
+            <!-- Monitoring Per Seksi -->
+            <article class="lg:col-span-2 rounded-2xl border border-white/10 bg-navy-800 p-5">
+              <div class="flex items-start gap-3">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-yellow-500/20 text-yellow-300"><i data-feather='grid'></i></span>
+                <div>
+                  <h3 class="font-semibold text-white">Monitoring Per Seksi</h3>
+                  <p class="text-sm text-white/70">Pilih seksi untuk membuka file monitoring terkait.</p>
+                </div>
+              </div>
+              <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <button onclick="go(LINKS.monSubbag)" class="card rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left hover:bg-white/10">
+                  <div class="font-medium">Subbagian Umum</div>
+                  <div class="text-xs text-white/70">Rekap lembur Subbagian Umum</div>
+                </button>
+                <button onclick="go(LINKS.monPD)" class="card rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left hover:bg-white/10">
+                  <div class="font-medium">Seksi PD</div>
+                  <div class="text-xs text-white/70">Rekap lembur PD</div>
+                </button>
+                <button onclick="go(LINKS.monBank)" class="card rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left hover:bg-white/10">
+                  <div class="font-medium">Seksi Bank</div>
+                  <div class="text-xs text-white/70">Rekap lembur Bank</div>
+                </button>
+                <button onclick="go(LINKS.monVera)" class="card rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left hover:bg-white/10">
+                  <div class="font-medium">Seksi Vera</div>
+                  <div class="text-xs text-white/70">Rekap lembur Vera</div>
+                </button>
+                <button onclick="go(LINKS.monMSKI)" class="card rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left hover:bg-white/10">
+                  <div class="font-medium">Seksi MSKI</div>
+                  <div class="text-xs text-white/70">Rekap lembur MSKI</div>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mx-auto max-w-6xl px-4 mt-10 mb-8 text-sm text-white/70">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div>© <span id="year"></span> KPPN Langsa — Meuleumue 002</div>
+        <div class="flex items-center gap-4">
+          <span class="inline-flex items-center gap-2"><i data-feather="shield"></i> Keamanan dokumen terjaga</span>
+          <span class="inline-flex items-center gap-2"><i data-feather="smartphone"></i> Responsive</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear()
+    </script>
+  </body>
+</html>
